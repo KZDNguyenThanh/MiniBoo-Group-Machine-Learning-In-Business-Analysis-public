@@ -10,6 +10,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" className="hover:text-blue-600 font-medium">Home</Link>
           <Link href="/stats" className="hover:text-blue-600 font-medium">Statistics</Link>
           <Link href="/ml" className="hover:text-blue-600 font-medium">Machine Learning</Link>
+          <Link href="/login" className="hover:text-blue-600 font-medium">Login</Link>
         </nav>
 
         {/* Page content */}

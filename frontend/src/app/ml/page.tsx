@@ -33,7 +33,7 @@ export default function MachineLearningPage() {
                   <XAxis dataKey="hour" />
                   <YAxis />
                   <Tooltip />
-                  <Line type="monotone" dataKey="raw" stroke="#dc2626" />
+                  <Line type="monotone" dataKey="raw" stroke="#ff8585ff" />
                   <Line type="monotone" dataKey="recovered" stroke="#16a34a" />
                 </LineChart>
               </ResponsiveContainer>
