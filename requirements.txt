@@ -1,0 +1,10 @@
+numpy>=1.24,<2
+pandas>=1.5,<2
+scikit-learn>=1.2,<2
+scipy>=1.10,<2
+matplotlib>=3.7,<4
+seaborn>=0.12,<1
+joblib>=1.2,<2
+# Jupyter / notebooks
+jupyterlab>=4.0,<5
+
