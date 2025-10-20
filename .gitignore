@@ -1,0 +1,28 @@
+## Virtual environments
+env/
+venv/
+.venv/
+
+## dotenv files 
+.env
+
+## Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+## Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+## Node / frontend
+node_modules/
+/.next/
+/.parcel-cache/
+
+## Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
