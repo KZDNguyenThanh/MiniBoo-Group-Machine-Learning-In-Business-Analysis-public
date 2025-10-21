@@ -22,9 +22,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
+  try {
     const stored = localStorage.getItem("user");
-    if (stored) setUser(JSON.parse(stored));
-  }, []);
+    if (stored && stored !== "undefined" && stored !== "null") {
+      setUser(JSON.parse(stored));
+    }
+  } catch (err) {
+    console.error("⚠️ Error parsing stored user:", err);
+    localStorage.removeItem("user"); // xóa dữ liệu hỏng
+  }
+}, []);
 
   const login = (data: any) => {
     setUser(data.user);
