@@ -6,7 +6,7 @@ from app.routers import user_router
 # Tạo bảng nếu chưa có
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="ML Web App Backend")
+app = FastAPI(title="MiniBoo WebApp")
 
 app.add_middleware(
     CORSMiddleware,
