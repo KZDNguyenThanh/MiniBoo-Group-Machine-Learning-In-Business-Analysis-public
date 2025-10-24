@@ -608,7 +608,7 @@ export default function StatsPage() {
           <TrendingUp className="w-8 h-8" />
           Retain360
         </h1>
-        <p className="text-blue-200 mt-1">Thống kê nhân sự IBM HR</p>
+        <p className="text-blue-200 mt-1">Thống kê nhân sự</p>
       </div>
 
       {/* Tabs */}
@@ -637,7 +637,7 @@ export default function StatsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="w-5 h-5" />
-                Thống kê nhân sự IBM HR
+                Thống kê nhân sự
               </CardTitle>
               <CardDescription className="text-blue-200">
                 Tìm kiếm nhân viên... • Tổng số nhân viên: {totalCount}
@@ -676,7 +676,7 @@ export default function StatsPage() {
             {/* Data List Panel */}
             <Card className="bg-blue-800/30 border-blue-700">
               <CardHeader>
-                <CardTitle className="text-white text-lg">Danh sách dữ liệu IBM HR</CardTitle>
+                <CardTitle className="text-white text-lg">Danh sách dữ liệu</CardTitle>
                 <CardDescription className="text-blue-200">
                   {activeFunction === "attrition" && "Thống kê tổng quan nghỉ việc"}
                   {activeFunction === "department" && "Chi tiết theo phòng ban"}
