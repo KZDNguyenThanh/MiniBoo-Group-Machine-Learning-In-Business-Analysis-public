@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.database import Base, engine
-from app.routers import user_router
+from app.routers import user_router, employee_router
 
 # Tạo bảng nếu chưa có
 Base.metadata.create_all(bind=engine)
@@ -17,6 +17,7 @@ app.add_middleware(
 )
 
 app.include_router(user_router.router, prefix="/auth", tags=["Auth"])
+app.include_router(employee_router.router, prefix="/api")
 
 @app.get("/")
 def root():
