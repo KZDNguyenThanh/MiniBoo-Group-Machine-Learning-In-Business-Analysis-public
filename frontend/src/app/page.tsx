@@ -7,7 +7,7 @@ import { loadLinksPreset } from "@tsparticles/preset-links";
 import NeuralGraph from "@/components/NeuralGraph";
 import FeatureCard from "@/components/FeatureCard";
 import Header from "@/components/LandingHeader";
-import { Brain, BarChart3, Lock } from "lucide-react";
+import { Brain, BarChart3, Lock, Play, ArrowRight } from "lucide-react";
 
 export default function Home() {
   const [init, setInit] = useState(false);
@@ -94,11 +94,11 @@ function HeroText() {
 
       {/* === Buttons (Chỉ giữ 2 nút chính) === */}
       <div className="mt-8 flex flex-wrap md:justify-start justify-center gap-4">
-        <button className="px-6 py-3 rounded-xl bg-white text-[#0B5CF3] font-semibold hover:bg-gray-100 transition">
-          Khám phá ngay →
+        <button className="px-6 py-3 rounded-xl bg-white text-[#0B5CF3] font-semibold hover:bg-gray-100 transition flex items-center gap-2">
+          Khám phá ngay <ArrowRight size={18} />
         </button>
-        <button className="px-6 py-3 rounded-xl border border-white/40 text-white font-semibold hover:bg-white/20 transition">
-          ▶ Xem Demo
+        <button className="px-6 py-3 rounded-xl border border-white/40 text-white font-semibold hover:bg-white/20 transition flex items-center gap-2">
+          <Play size={18} /> Xem Demo
         </button>
       </div>
 

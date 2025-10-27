@@ -15,7 +15,7 @@ export default function Header() {
       "
     >
       <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center text-white">
-        {/* === Logo === */}
+        {/*Logo*/}
         <div className="flex items-center gap-2">
           <Cpu className="w-6 h-6 text-white" />
           <span className="text-xl font-bold">
@@ -23,7 +23,7 @@ export default function Header() {
           </span>
         </div>
 
-        {/* === Navigation === */}
+        {/*Navigation === */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
           <Link href="/#features" className="hover:text-white transition-colors duration-200">
             Tính năng
@@ -31,7 +31,7 @@ export default function Header() {
           <Link href="/#pricing" className="hover:text-white transition-colors duration-200">
             Giá cả
           </Link>
-          {/* ✅ Link thật đến trang /about */}
+          {/*Link to About us*/}
           <Link href="/about" className="hover:text-white transition-colors duration-200">
             Về chúng tôi
           </Link>
