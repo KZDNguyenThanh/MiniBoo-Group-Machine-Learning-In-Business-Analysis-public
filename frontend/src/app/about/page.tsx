@@ -256,13 +256,13 @@ const teamMembers = [
     email: "taiptt23416@st.uel.edu.vn", 
   },
   {
-    name: "Nguyễn Văn A",
+    name: "Nguyễn Tuấn Thanh",
     role: "Backend Dev",
-    desc: "Phát triển API bằng FastAPI, JWT Auth và quản lý cơ sở dữ liệu MySQL.",
-    avatar: "/img/members/a.png",
-    github: "#",
+    desc: "Phát triển API bằng FastAPI, JWT Auth, quản lý cơ sở dữ liệu MySQL và kết nối hệ thống Frontend / Backend.",
+    avatar: "/img/members/thanh.jpg",
+    github: "https://github.com/KZDNguyenThanh",
     linkedin: "#",
-    email: "memberA@example.com",
+    email: "thanhnt23416@st.uel.edu.vn",
   },
   {
     name: "Trần Thị B",
