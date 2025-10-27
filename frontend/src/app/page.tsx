@@ -17,10 +17,10 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-[#0B5CF3] text-white overflow-hidden flex flex-col">
-      {/* 🧭 Fixed Header */}
+      {/* Fixed Header */}
       <Header />
 
-      {/* 🌌 Background Particles */}
+      {/* Background Particles */}
       <Particles
         id="tsparticles"
         options={{
@@ -39,14 +39,14 @@ export default function Home() {
         className="absolute inset-0 -z-10"
       />
 
-      {/* ===== MAIN CONTENT ===== */}
+      {/*Main*/}
       <div className="pt-24">
         <section className="flex flex-col md:flex-row justify-between items-center px-10 mt-8 max-w-7xl mx-auto gap-10">
           <HeroText />
           <NeuralGraph />
         </section>
 
-        {/* === Feature Section === */}
+        {/*Feature Selection*/}
         <section
           id="features"
           className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-20 px-6 pb-20"
@@ -68,7 +68,7 @@ export default function Home() {
           />
         </section>
 
-        {/* === Footer === */}
+        {/*Footer*/}
         <footer className="bg-[#0939A1]/50 py-6 text-center text-sm text-white/70">
           © 2025 Retain360 — Powered by MiniBoo Team | Machine Learning in Business Analytics
         </footer>
