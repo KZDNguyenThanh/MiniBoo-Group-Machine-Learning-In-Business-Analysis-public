@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { AuthContext } from "../../../lib/AuthContext";
 import api from "../../../services/api";
-import { Mail, Lock, LogIn } from "lucide-react";
+import { Mail, Lock, LogIn, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#0C0F17] relative overflow-hidden text-[#E4E7EE]">
-      {/* 🌌 Background gradient glow */}
+      {/*Background gradient glow */}
       <motion.div
         animate={{
           scale: [1, 1.05, 1],
@@ -48,7 +48,19 @@ export default function LoginPage() {
         className="absolute w-[700px] h-[700px] bg-gradient-to-r from-[#4CC9F0] via-[#B388EB] to-[#72EFDD] blur-[180px] opacity-20"
       />
 
-      {/* 🔒 Login Card */}
+      {/*Back to Home Button */}
+      <Link href="/">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full backdrop-blur-md hover:bg-white/10 transition-all shadow-md text-[#E4E7EE]"
+        >
+          <ArrowLeft size={18} />
+          <span className="text-sm font-medium">Trang chủ</span>
+        </motion.button>
+      </Link>
+
+      {/* Login Card */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
