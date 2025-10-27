@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadLinksPreset } from "@tsparticles/preset-links";
 import { useEffect, useState } from "react";
-import { Cpu, Github, Linkedin, Mail } from "lucide-react";
+import { Cpu, Github, Linkedin, Mail, Target, Rocket, Users, Settings, Compass } from "lucide-react";
 
 const revealUp = {
   hidden: { opacity: 0, y: 24 },
@@ -89,13 +89,15 @@ export default function AboutPage() {
         variants={revealStagger}
       >
         <GlassCard
-          title="🎯 Tầm nhìn"
+          title="Tầm nhìn"
           text="Trở thành nhóm sinh viên tiên phong ứng dụng Machine Learning vào thực tiễn kinh doanh tại Việt Nam."
+          icon={<Target className="w-8 h-8 text-[#72EFDD]" />}
           index={0}
         />
         <GlassCard
-          title="🚀 Sứ mệnh"
+          title="Sứ mệnh"
           text="Kết hợp AI và phân tích dữ liệu để mang lại giải pháp giữ chân nhân tài cho doanh nghiệp thời đại số."
+          icon={<Rocket className="w-8 h-8 text-[#B388EB]" />}
           index={1}
         />
       </motion.section>
@@ -108,13 +110,14 @@ export default function AboutPage() {
         viewport={{ once: true, amount: 0.15 }}
       >
         <motion.h2
-          className="text-3xl font-bold mb-12"
+          className="text-3xl font-bold mb-12 flex items-center justify-center gap-3"
           variants={revealUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
         >
-          👥 Thành viên nhóm MiniBoo
+          <Users className="w-8 h-8 text-[#BEE3FF]" />
+          Thành viên nhóm MiniBoo
         </motion.h2>
 
         <motion.div
@@ -164,8 +167,9 @@ export default function AboutPage() {
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
       >
-        <motion.h2 className="text-3xl font-bold mb-10" variants={revealUp}>
-          ⚙️ Công nghệ sử dụng
+        <motion.h2 className="text-3xl font-bold mb-10 flex items-center justify-center gap-3" variants={revealUp}>
+          <Settings className="w-8 h-8 text-[#4CC9F0]" />
+          Công nghệ sử dụng
         </motion.h2>
 
         <motion.div
@@ -195,8 +199,9 @@ export default function AboutPage() {
         whileInView="show"
         viewport={{ once: true, amount: 0.15 }}
       >
-        <motion.h2 className="text-3xl font-bold mb-10" variants={revealUp}>
-          🧭 Hành trình phát triển
+        <motion.h2 className="text-3xl font-bold mb-10 flex items-center gap-3" variants={revealUp}>
+          <Compass className="w-8 h-8 text-[#72EFDD]" />
+          Hành trình phát triển
         </motion.h2>
 
         <motion.ul className="border-l border-white/30 pl-6 space-y-6" variants={revealStagger}>
@@ -228,7 +233,7 @@ export default function AboutPage() {
 }
 
 /* --- Glass Card Component --- */
-function GlassCard({ title, text, index = 0 }: { title: string; text: string; index?: number }) {
+function GlassCard({ title, text, icon, index = 0 }: { title: string; text: string; icon?: React.ReactNode; index?: number }) {
   return (
     <motion.div
       variants={revealUp}
@@ -238,7 +243,10 @@ function GlassCard({ title, text, index = 0 }: { title: string; text: string; in
       transition={{ duration: 0.9, delay: index * 0.06 }}
       className="p-8 rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 shadow-lg text-center md:text-left"
     >
-      <h3 className="text-2xl font-bold mb-3">{title}</h3>
+      <div className="flex items-center gap-3 mb-3">
+        {icon}
+        <h3 className="text-2xl font-bold">{title}</h3>
+      </div>
       <p className="text-white/80 leading-relaxed">{text}</p>
     </motion.div>
   );

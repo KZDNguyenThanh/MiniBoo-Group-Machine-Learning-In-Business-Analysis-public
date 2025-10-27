@@ -7,6 +7,7 @@ import { loadLinksPreset } from "@tsparticles/preset-links";
 import NeuralGraph from "@/components/NeuralGraph";
 import FeatureCard from "@/components/FeatureCard";
 import Header from "@/components/LandingHeader";
+import { Brain, BarChart3, Lock } from "lucide-react";
 
 export default function Home() {
   const [init, setInit] = useState(false);
@@ -54,17 +55,17 @@ export default function Home() {
           <FeatureCard
             title="AI Dự đoán"
             desc="Thuật toán học máy tiên tiến dự đoán khả năng nghỉ việc của nhân viên với độ chính xác cao."
-            icon="🤖"
+            icon={<Brain className="w-10 h-10 text-[#72EFDD]" />}
           />
           <FeatureCard
             title="Phân tích theo thời gian thực"
             desc="Dashboard trực quan hiển thị dữ liệu nhân sự và xu hướng nghỉ việc theo thời gian thực."
-            icon="📊"
+            icon={<BarChart3 className="w-10 h-10 text-[#B388EB]" />}
           />
           <FeatureCard
             title="Bảo mật Tuyệt đối"
             desc="Mã hóa end-to-end và tuân thủ các tiêu chuẩn bảo mật quốc tế cho dữ liệu nhạy cảm."
-            icon="🔒"
+            icon={<Lock className="w-10 h-10 text-[#4CC9F0]" />}
           />
         </section>
 
