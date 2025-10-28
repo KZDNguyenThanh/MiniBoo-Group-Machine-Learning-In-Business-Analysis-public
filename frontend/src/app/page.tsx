@@ -17,7 +17,7 @@ export default function Home() {
   if (!init) return null;
 
   return (
-    <main className="relative min-h-screen bg-[#0B5CF3] text-white overflow-hidden flex flex-col">
+    <main className="relative min-h-screen text-white overflow-hidden flex flex-col" style={{ background: 'linear-gradient(180deg, #0560D8 0%, #003A85 100%)' }}>
       {/* Fixed Header */}
       <Header />
 
@@ -26,7 +26,7 @@ export default function Home() {
         id="tsparticles"
         options={{
           preset: "links",
-          background: { color: "#0B5CF3" },
+          background: { color: "transparent" },
           fpsLimit: 60,
           particles: {
             color: { value: ["#FFFFFF", "#93C5FD"] },

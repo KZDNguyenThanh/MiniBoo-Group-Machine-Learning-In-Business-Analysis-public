@@ -39,23 +39,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#0C0F17] relative overflow-hidden text-[#E4E7EE]">
-      {/*Background gradient glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 10, repeat: Infinity }}
-        className="absolute w-[700px] h-[700px] bg-gradient-to-r from-[#4CC9F0] via-[#B388EB] to-[#72EFDD] blur-[180px] opacity-20"
-      />
+    <main className="min-h-screen flex items-center justify-center relative overflow-hidden text-white" style={{ background: 'linear-gradient(180deg, #0560D8 0%, #003A85 100%)' }}>
+      {/*Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-10 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+      </div>
 
       {/*Back to Home Button */}
       <Link href="/">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full backdrop-blur-md hover:bg-white/10 transition-all shadow-md text-[#E4E7EE]"
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full backdrop-blur-md hover:bg-white/15 transition-all text-white"
         >
           <ArrowLeft size={18} />
           <span className="text-sm font-medium">Trang chủ</span>
@@ -67,103 +63,138 @@ export default function RegisterPage() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-10 bg-[#161B26]/70 backdrop-blur-md border border-white/10 shadow-[inset_4px_4px_10px_rgba(0,0,0,0.8),inset_-4px_-4px_10px_rgba(255,255,255,0.05)] p-8 rounded-2xl w-[380px] md:w-[420px]"
+        className="relative z-10 bg-[#2B4A8C]/40 backdrop-blur-xl border border-white/20 shadow-2xl p-8 rounded-3xl w-[380px] md:w-[420px]"
       >
-        <h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-[#4CC9F0] to-[#B388EB] bg-clip-text text-transparent">
-          Đăng ký tài khoản
-        </h2>
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Username */}
-          <div className="relative">
-            <User className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="text"
-              required
-              placeholder="Tên đăng nhập"
-              value={form.username}
-              onChange={(e) => setForm({ ...form, username: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#4CC9F0]/50 transition"
-            />
+        {/* Logo/Icon */}
+        <div className="flex justify-center mb-6">
+          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
+            <UserPlus className="w-8 h-8 text-white" />
           </div>
+        </div>
 
-          {/* Fullname */}
-          <div className="relative">
-            <User className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="text"
-              placeholder="Họ và tên"
-              value={form.fullname}
-              onChange={(e) => setForm({ ...form, fullname: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#4CC9F0]/50 transition"
-            />
+        <h2 className="text-3xl font-bold text-center mb-2 text-white">
+          Retain 360
+        </h2>
+        <p className="text-center text-white/70 text-sm mb-6">Nền tảng quản lý khách hàng thông minh</p>
+
+        {/* Tab buttons */}
+        <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1.5 backdrop-blur-sm">
+          <Link href="/login" className="flex-1">
+            <button 
+              type="button"
+              className="w-full py-2.5 rounded-lg text-white/80 font-semibold hover:text-white hover:bg-white/10 transition-all"
+            >
+              Đăng nhập
+            </button>
+          </Link>
+          <button 
+            type="button"
+            className="flex-1 py-2.5 rounded-lg bg-blue-600 text-white font-semibold shadow-lg transition-all"
+          >
+            Đăng ký
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Username */}
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Họ và tên</label>
+            <div className="relative">
+              <User className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="text"
+                required
+                placeholder="Nhập họ và tên"
+                value={form.username}
+                onChange={(e) => setForm({ ...form, username: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
           </div>
 
           {/* Email */}
-          <div className="relative">
-            <Mail className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="email"
-              required
-              placeholder="Email của bạn"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#B388EB]/50 transition"
-            />
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Email</label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="email"
+                required
+                placeholder="Nhập Email của bạn"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
           </div>
 
+          {/* Fullname - Hidden for now to match design */}
+          <input type="hidden" value={form.fullname} />
+
           {/* Password */}
-          <div className="relative">
-            <Lock className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="password"
-              required
-              placeholder="Mật khẩu"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#72EFDD]/50 transition"
-            />
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Mật khẩu</label>
+            <div className="relative">
+              <Lock className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="password"
+                required
+                placeholder="Nhập mật khẩu"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
+          </div>
+
+          {/* Confirm Password */}
+          <div>
+            <div className="relative">
+              <Lock className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="password"
+                required
+                placeholder="Xác nhận lại mật khẩu"
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
           </div>
 
           {/* Success/Error message */}
           {msg && (
-            <p className={`text-sm text-center -mt-2 ${msg.includes("thành công") ? "text-green-400" : "text-red-400"}`}>
+            <p className={`text-sm text-center p-2 rounded-lg ${msg.includes("thành công") ? "text-green-300 bg-green-500/20" : "text-red-300 bg-red-500/20"}`}>
               {msg}
             </p>
           )}
 
           {/* Submit button */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg font-semibold bg-gradient-to-r from-[#4CC9F0] to-[#B388EB] text-[#0C0F17] hover:shadow-[0_0_20px_rgba(76,201,240,0.35)] transition"
+            className="w-full py-3 rounded-lg font-semibold bg-blue-500 hover:bg-blue-600 text-white transition shadow-lg"
           >
             {loading ? (
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ repeat: Infinity, duration: 1.2 }}
-                className="w-5 h-5 border-2 border-[#0C0F17] border-t-transparent rounded-full mx-auto"
+                className="w-5 h-5 border-2 border-white border-t-transparent rounded-full mx-auto"
               />
             ) : (
-              <span className="flex items-center justify-center gap-2">
-                <UserPlus size={18} /> Đăng ký
-              </span>
+              "Đăng ký"
             )}
           </motion.button>
-
-          {/* Login link */}
-          <p className="text-sm text-[#A0A4B8] text-center">
-            Đã có tài khoản?{" "}
-            <Link
-              href="/login"
-              className="text-[#B388EB] font-medium hover:underline"
-            >
-              Đăng nhập ngay
-            </Link>
-          </p>
         </form>
+
+        {/* Terms link */}
+        <p className="text-sm text-white/70 text-center mt-6">
+          Bằng cách tiếp tục, bạn đồng ý với{" "}
+          <Link href="/terms" className="text-blue-300 hover:underline">
+            Điều khoản dịch vụ
+          </Link>{" "}
+          của chúng tôi
+        </p>
       </motion.div>
     </main>
   );

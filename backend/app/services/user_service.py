@@ -38,7 +38,15 @@ class UserService:
         if not user or not verify_password(password, user.hashed_password):
             raise HTTPException(status_code=401, detail="Sai Email hoặc mật khẩu.")
         token = create_access_token({"sub": user.email})
-        return {"access_token": token, "token_type": "bearer"}
+        return {
+            "access_token": token, 
+            "token_type": "bearer",
+            "user": {
+                "email": user.email,
+                "fullname": user.fullname,
+                "username": user.username
+            }
+        }
 
     def get_profile(self, email):
         user = self.repo.get_by_email(email)
