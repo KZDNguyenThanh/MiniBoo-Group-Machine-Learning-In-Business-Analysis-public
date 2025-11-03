@@ -11,7 +11,7 @@ class EmployeeRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get_all(self, skip: int = 0, limit: int = 100) -> List[Employee]:
+    def get_all(self, skip: int = 0, limit: int = 1500) -> List[Employee]:
         """Get all employees with pagination"""
         return self.db.query(Employee).offset(skip).limit(limit).all()
 
