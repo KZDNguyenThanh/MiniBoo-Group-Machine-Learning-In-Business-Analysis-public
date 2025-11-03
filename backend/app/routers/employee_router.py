@@ -25,7 +25,7 @@ def get_employee_service(db: Session = Depends(get_db)) -> EmployeeService:
 @router.get("/", response_model=List[EmployeeResponse])
 def get_employees(
     skip: int = Query(0, ge=0),
-    limit: int = Query(100, ge=1, le=1000),
+    limit: int = Query(100, ge=1, le=2000),
     service: EmployeeService = Depends(get_employee_service),
 ):
     """Get all employees with pagination"""
