@@ -49,6 +49,7 @@ class EmployeeResponse(EmployeeBase):
 
     class Config:
         from_attributes = True
+        orm_mode = True
 
 
 class EmployeeFilter(BaseModel):

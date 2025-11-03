@@ -7,6 +7,7 @@ import { loadLinksPreset } from "@tsparticles/preset-links";
 import NeuralGraph from "@/components/NeuralGraph";
 import FeatureCard from "@/components/FeatureCard";
 import Header from "@/components/LandingHeader";
+import { Brain, BarChart3, Lock, Play, ArrowRight } from "lucide-react";
 
 export default function Home() {
   const [init, setInit] = useState(false);
@@ -16,16 +17,16 @@ export default function Home() {
   if (!init) return null;
 
   return (
-    <main className="relative min-h-screen bg-[#0B5CF3] text-white overflow-hidden flex flex-col">
-      {/* 🧭 Fixed Header */}
+    <main className="relative min-h-screen text-white overflow-hidden flex flex-col" style={{ background: 'linear-gradient(180deg, #0560D8 0%, #003A85 100%)' }}>
+      {/* Fixed Header */}
       <Header />
 
-      {/* 🌌 Background Particles */}
+      {/* Background Particles */}
       <Particles
         id="tsparticles"
         options={{
           preset: "links",
-          background: { color: "#0B5CF3" },
+          background: { color: "transparent" },
           fpsLimit: 60,
           particles: {
             color: { value: ["#FFFFFF", "#93C5FD"] },
@@ -39,14 +40,14 @@ export default function Home() {
         className="absolute inset-0 -z-10"
       />
 
-      {/* ===== MAIN CONTENT ===== */}
+      {/*Main*/}
       <div className="pt-24">
         <section className="flex flex-col md:flex-row justify-between items-center px-10 mt-8 max-w-7xl mx-auto gap-10">
           <HeroText />
           <NeuralGraph />
         </section>
 
-        {/* === Feature Section === */}
+        {/*Feature Selection*/}
         <section
           id="features"
           className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-20 px-6 pb-20"
@@ -54,21 +55,21 @@ export default function Home() {
           <FeatureCard
             title="AI Dự đoán"
             desc="Thuật toán học máy tiên tiến dự đoán khả năng nghỉ việc của nhân viên với độ chính xác cao."
-            icon="🤖"
+            icon={<Brain className="w-10 h-10 text-[#72EFDD]" />}
           />
           <FeatureCard
             title="Phân tích theo thời gian thực"
             desc="Dashboard trực quan hiển thị dữ liệu nhân sự và xu hướng nghỉ việc theo thời gian thực."
-            icon="📊"
+            icon={<BarChart3 className="w-10 h-10 text-[#B388EB]" />}
           />
           <FeatureCard
             title="Bảo mật Tuyệt đối"
             desc="Mã hóa end-to-end và tuân thủ các tiêu chuẩn bảo mật quốc tế cho dữ liệu nhạy cảm."
-            icon="🔒"
+            icon={<Lock className="w-10 h-10 text-[#4CC9F0]" />}
           />
         </section>
 
-        {/* === Footer === */}
+        {/*Footer*/}
         <footer className="bg-[#0939A1]/50 py-6 text-center text-sm text-white/70">
           © 2025 Retain360 — Powered by MiniBoo Team | Machine Learning in Business Analytics
         </footer>
@@ -93,11 +94,11 @@ function HeroText() {
 
       {/* === Buttons (Chỉ giữ 2 nút chính) === */}
       <div className="mt-8 flex flex-wrap md:justify-start justify-center gap-4">
-        <button className="px-6 py-3 rounded-xl bg-white text-[#0B5CF3] font-semibold hover:bg-gray-100 transition">
-          Khám phá ngay →
+        <button className="px-6 py-3 rounded-xl bg-white text-[#0B5CF3] font-semibold hover:bg-gray-100 transition flex items-center gap-2">
+          Khám phá ngay <ArrowRight size={18} />
         </button>
-        <button className="px-6 py-3 rounded-xl border border-white/40 text-white font-semibold hover:bg-white/20 transition">
-          ▶ Xem Demo
+        <button className="px-6 py-3 rounded-xl border border-white/40 text-white font-semibold hover:bg-white/20 transition flex items-center gap-2">
+          <Play size={18} /> Xem Demo
         </button>
       </div>
 

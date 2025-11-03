@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { AuthContext } from "../../../lib/AuthContext";
 import api from "../../../services/api";
-import { Mail, Lock, LogIn } from "lucide-react";
+import { Mail, Lock, LogIn, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -37,71 +37,111 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#0C0F17] relative overflow-hidden text-[#E4E7EE]">
-      {/* 🌌 Background gradient glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.05, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 10, repeat: Infinity }}
-        className="absolute w-[700px] h-[700px] bg-gradient-to-r from-[#4CC9F0] via-[#B388EB] to-[#72EFDD] blur-[180px] opacity-20"
-      />
+    <main className="min-h-screen flex items-center justify-center relative overflow-hidden text-white" style={{ background: 'linear-gradient(180deg, #0560D8 0%, #003A85 100%)' }}>
+      {/*Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-10 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+      </div>
 
-      {/* 🔒 Login Card */}
+      {/*Back to Home Button */}
+      <Link href="/">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full backdrop-blur-md hover:bg-white/15 transition-all text-white"
+        >
+          <ArrowLeft size={18} />
+          <span className="text-sm font-medium">Trang chủ</span>
+        </motion.button>
+      </Link>
+
+      {/* Login Card */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-10 bg-[#161B26]/70 backdrop-blur-md border border-white/10 shadow-[inset_4px_4px_10px_rgba(0,0,0,0.8),inset_-4px_-4px_10px_rgba(255,255,255,0.05)] p-8 rounded-2xl w-[380px] md:w-[420px]"
+        className="relative z-10 bg-[#2B4A8C]/40 backdrop-blur-xl border border-white/20 shadow-2xl p-8 rounded-3xl w-[380px] md:w-[420px]"
       >
-        <h2 className="text-3xl font-bold text-center mb-6 bg-gradient-to-r from-[#4CC9F0] to-[#B388EB] bg-clip-text text-transparent">
-          Đăng nhập
-        </h2>
+        {/* Logo/Icon */}
+        <div className="flex justify-center mb-6">
+          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
+            <LogIn className="w-8 h-8 text-white" />
+          </div>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <h2 className="text-3xl font-bold text-center mb-2 text-white">
+          Retain 360
+        </h2>
+        <p className="text-center text-white/70 text-sm mb-6">Nền tảng quản lý khách hàng thông minh</p>
+
+        {/* Tab buttons */}
+        <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1.5 backdrop-blur-sm">
+          <button 
+            type="button"
+            className="flex-1 py-2.5 rounded-lg bg-blue-600 text-white font-semibold shadow-lg transition-all"
+          >
+            Đăng nhập
+          </button>
+          <Link href="/register" className="flex-1">
+            <button 
+              type="button"
+              className="w-full py-2.5 rounded-lg text-white/80 font-semibold hover:text-white hover:bg-white/10 transition-all"
+            >
+              Đăng ký
+            </button>
+          </Link>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email */}
-          <div className="relative">
-            <Mail className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="email"
-              required
-              placeholder="Email của bạn"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#4CC9F0]/50 transition"
-            />
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Email</label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="email"
+                required
+                placeholder="Nhập Email của bạn"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
           </div>
 
           {/* Password */}
-          <div className="relative">
-            <Lock className="absolute left-3 top-3.5 text-[#A0A4B8]" size={20} />
-            <input
-              type="password"
-              required
-              placeholder="Mật khẩu"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full pl-10 p-3 rounded-lg bg-[#0C0F17]/50 text-[#E4E7EE] border border-white/10 focus:outline-none focus:border-[#B388EB]/50 transition"
-            />
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Mật khẩu</label>
+            <div className="relative">
+              <Lock className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="password"
+                required
+                placeholder="Nhập mật khẩu"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
           </div>
 
           {/* Remember + Forgot */}
-          <div className="flex items-center justify-between text-sm text-[#A0A4B8]">
-            <label className="flex items-center gap-2 cursor-pointer">
+          <div className="flex items-center justify-between text-sm">
+            <label className="flex items-center gap-2 cursor-pointer text-white/70">
               <input
                 type="checkbox"
                 checked={form.remember}
                 onChange={(e) =>
                   setForm({ ...form, remember: e.target.checked })
                 }
-                className="accent-[#4CC9F0]"
+                className="accent-blue-400"
               />
               Ghi nhớ đăng nhập
             </label>
             <Link
               href="/forgot-password"
-              className="text-[#4CC9F0] hover:underline"
+              className="text-blue-300 hover:underline"
             >
               Quên mật khẩu?
             </Link>
@@ -109,41 +149,37 @@ export default function LoginPage() {
 
           {/* Error message */}
           {error && (
-            <p className="text-red-400 text-sm text-center -mt-2">{error}</p>
+            <p className="text-red-300 text-sm text-center bg-red-500/20 p-2 rounded-lg">{error}</p>
           )}
 
           {/* Submit button */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg font-semibold bg-gradient-to-r from-[#4CC9F0] to-[#B388EB] text-[#0C0F17] hover:shadow-[0_0_20px_rgba(76,201,240,0.35)] transition"
+            className="w-full py-3 rounded-lg font-semibold bg-blue-500 hover:bg-blue-600 text-white transition shadow-lg"
           >
             {loading ? (
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ repeat: Infinity, duration: 1.2 }}
-                className="w-5 h-5 border-2 border-[#0C0F17] border-t-transparent rounded-full mx-auto"
+                className="w-5 h-5 border-2 border-white border-t-transparent rounded-full mx-auto"
               />
             ) : (
-              <span className="flex items-center justify-center gap-2">
-                <LogIn size={18} /> Đăng nhập
-              </span>
+              "Đăng nhập"
             )}
           </motion.button>
-
-          {/* Register link */}
-          <p className="text-sm text-[#A0A4B8] text-center">
-            Chưa có tài khoản?{" "}
-            <Link
-              href="/register"
-              className="text-[#B388EB] font-medium hover:underline"
-            >
-              Đăng ký ngay
-            </Link>
-          </p>
         </form>
+
+        {/* Register link */}
+        <p className="text-sm text-white/70 text-center mt-6">
+          Bằng cách tiếp tục, bạn đồng ý với{" "}
+          <Link href="/terms" className="text-blue-300 hover:underline">
+            Điều khoản dịch vụ
+          </Link>{" "}
+          của chúng tôi
+        </p>
       </motion.div>
     </main>
   );

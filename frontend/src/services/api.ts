@@ -18,10 +18,10 @@ api.interceptors.request.use((config) => {
 // Employee API
 export const employeeApi = {
   getAll: (skip = 0, limit = 100) => 
-    api.get(`/api/employees?skip=${skip}&limit=${limit}`),
+    api.get(`/api/employees/?skip=${skip}&limit=${limit}`),
   
   getCount: () => 
-    api.get("/api/employees/count"),
+    api.get("/api/employees/count/"),
   
   filter: (filters: any, skip = 0, limit = 100) =>
     api.post(`/api/employees/filter?skip=${skip}&limit=${limit}`, filters),
