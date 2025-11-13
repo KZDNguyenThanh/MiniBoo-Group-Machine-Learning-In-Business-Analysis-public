@@ -7,10 +7,7 @@ class UserService:
         self.repo = repo
 
     def validate_password(self, password: str):
-        """
-        Kiểm tra độ mạnh của mật khẩu.
-        """
-        # Ít nhất 8 ký tự, 1 chữ hoa, 1 chữ thường, 1 số, 1 ký tự đặc biệt
+        # min 8ch, 1 upper, 1 lower, 1 digit, 1 special
         pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
         if not re.match(pattern, password):
             raise HTTPException(
@@ -22,11 +19,11 @@ class UserService:
             )
 
     def signup(self, username, email, fullname, password):
-        # 🔒 Kiểm tra email trùng
+        # check dupe email
         if self.repo.get_by_email(email):
             raise HTTPException(status_code=400, detail="Tài khoản đã tồn tại.")
 
-        # Dùng validate check pass đã đúng với cấu trúc định hình chưa ? 
+        # validate pass
         self.validate_password(password)
 
         hashed = hash_password(password)

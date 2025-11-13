@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardContent,
@@ -9,30 +10,160 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Upload } from "lucide-react";
+import { Upload, X, ArrowUpDown } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import { useMLData } from "@/lib/MLDataContext";
+
+interface Statistics {
+  total_rows: string;
+  attrition_rate: string;
+  missing_values: string;
+  imbalance_ratio: string;
+}
+
+interface DatasetResponse {
+  success: boolean;
+  filename: string;
+  statistics: Statistics;
+  attrition_distribution: {
+    Left: number;
+    Stayed: number;
+  };
+  data: any[];
+  columns: string[];
+  total_columns: number;
+}
 
 export default function DataPreprocessingPage() {
   const [file, setFile] = useState<File | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [sortConfig, setSortConfig] = useState<{ column: string; direction: 'asc' | 'desc' } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
-  const attritionData = [
-    { name: "Left", value: 16.1 },
-    { name: "Stayed", value: 83.9 },
-  ];
+  // use ml data context
+  const { fileName, statistics, attritionData, dataset, columns, setMLData, clearMLData } = useMLData();
+
   const COLORS = ["#ef4444", "#22c55e"];
 
-  const metrics = [
-    { label: "Total Rows", value: "1,470" },
-    { label: "Attrition Rate", value: "16.1%" },
-    { label: "Missing Values", value: "0%" },
-    { label: "Imbalance Ratio", value: "5.2 : 1" },
-  ];
+  // sort handler
+  const handleSort = (column: string) => {
+    setSortConfig((prev) => {
+      if (prev?.column === column) {
+        // toggle or remove
+        if (prev.direction === 'asc') return { column, direction: 'desc' };
+        return null;
+      }
+      return { column, direction: 'asc' };
+    });
+  };
 
-  const dataset = [
-    { age: 41, dept: "Sales", sat: 2, inc: "$5k", yrs: 8, over: "No", attr: "No" },
-    { age: 48, dept: "R&D", sat: 3, inc: "$9k", yrs: 10, over: "Yes", attr: "No" },
-    { age: 37, dept: "R&D", sat: 4, inc: "$2k", yrs: 7, over: "No", attr: "Yes" },
-    { age: 27, dept: "HR", sat: 1, inc: "$4k", yrs: 6, over: "Yes", attr: "No" },
+  // apply sorting
+  const processedDataset = useMemo(() => {
+    let result = [...dataset];
+
+    // sort if needed
+    if (sortConfig) {
+      result.sort((a, b) => {
+        const aVal = a[sortConfig.column];
+        const bVal = b[sortConfig.column];
+
+        // null check
+        if (aVal === null || aVal === undefined) return 1;
+        if (bVal === null || bVal === undefined) return -1;
+
+        // num sort
+        if (typeof aVal === 'number' && typeof bVal === 'number') {
+          return sortConfig.direction === 'asc' ? aVal - bVal : bVal - aVal;
+        }
+
+        // str sort
+        const aStr = String(aVal).toLowerCase();
+        const bStr = String(bVal).toLowerCase();
+        if (aStr < bStr) return sortConfig.direction === 'asc' ? -1 : 1;
+        if (aStr > bStr) return sortConfig.direction === 'asc' ? 1 : -1;
+        return 0;
+      });
+    }
+
+    return result;
+  }, [dataset, sortConfig]);
+
+  // calc attrition stats
+  const processedAttritionData = useMemo(() => {
+    if (processedDataset.length === 0) {
+      return [
+        { name: "Left", value: 0 },
+        { name: "Stayed", value: 0 },
+      ];
+    }
+
+    const left = processedDataset.filter((row) => row.Attrition === "Yes").length;
+    const stayed = processedDataset.filter((row) => row.Attrition === "No").length;
+
+    return [
+      { name: "Left", value: left },
+      { name: "Stayed", value: stayed },
+    ];
+  }, [processedDataset]);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (!selectedFile) return;
+
+    setFile(selectedFile);
+    
+    // upload to backend
+    try {
+      setLoading(true);
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      const response = await fetch("http://localhost:8000/api/ml/upload-dataset", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data: DatasetResponse = await response.json();
+      
+      if (data.success) {
+        // save to ctx
+        setMLData({
+          fileName: selectedFile.name,
+          statistics: data.statistics,
+          attritionData: [
+            { name: "Left", value: data.attrition_distribution.Left },
+            { name: "Stayed", value: data.attrition_distribution.Stayed },
+          ],
+          dataset: data.data,
+          columns: data.columns,
+        });
+      }
+    } catch (error) {
+      console.error("Error uploading file:", error);
+      alert("Error uploading file. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUnloadData = () => {
+    // clear ctx
+    setFile(null);
+    setSortConfig(null);
+    clearMLData();
+    
+    // reset input
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const metrics = [
+    { label: "Total Rows", value: statistics.total_rows },
+    { label: "Attrition Rate", value: statistics.attrition_rate },
+    { label: "Missing Values", value: statistics.missing_values },
+    { label: "Imbalance Ratio", value: statistics.imbalance_ratio },
   ];
 
   return (
@@ -54,19 +185,34 @@ export default function DataPreprocessingPage() {
           Upload your HR dataset to begin the attrition analysis.
         </p>
         <div className="flex items-center gap-3">
-          <Input
+          <input
+            ref={fileInputRef}
             type="file"
             accept=".csv"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="max-w-xs bg-white/40 border border-gray-300 text-gray-700 file:text-gray-700 file:bg-transparent"
+            onChange={handleFileChange}
+            className="hidden"
           />
           <Button
+            onClick={() => fileInputRef.current?.click()}
+            disabled={loading}
             className="flex items-center gap-2 bg-gradient-to-r from-cyan-400 to-blue-500 
-            hover:from-cyan-300 hover:to-blue-400 text-white shadow-md transition-all duration-300"
+            hover:from-cyan-300 hover:to-blue-400 text-white shadow-md transition-all duration-300
+            disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <Upload size={14} /> Choose File
+            <Upload size={14} /> {loading ? "Loading..." : "Choose File"}
           </Button>
-          {file && <span className="text-xs text-gray-600 italic">{file.name}</span>}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600">{fileName}</span>
+            {dataset.length > 0 && (
+              <button
+                onClick={handleUnloadData}
+                className="p-1 rounded-full hover:bg-red-100 transition-colors duration-200 group"
+                title="Remove data"
+              >
+                <X size={16} className="text-gray-400 group-hover:text-red-500" />
+              </button>
+            )}
+          </div>
         </div>
       </Card>
 
@@ -90,35 +236,90 @@ export default function DataPreprocessingPage() {
         <Card className="col-span-2 flex flex-col bg-white/70 border border-white/50 rounded-2xl 
         backdrop-blur-2xl shadow-inner">
           <CardHeader className="pb-2">
-            <h3 className="font-semibold text-base text-cyan-600">Dataset Viewer</h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold text-base text-cyan-600">
+                Dataset Viewer {processedDataset.length > 0 && `(${processedDataset.length} rows)`}
+              </h3>
+              {sortConfig && (
+                <button
+                  onClick={() => setSortConfig(null)}
+                  className="text-xs text-gray-500 hover:text-cyan-600 underline"
+                >
+                  Clear sort
+                </button>
+              )}
+            </div>
           </CardHeader>
           <CardContent className="flex-1 overflow-hidden">
-            <div className="h-full overflow-hidden">
-              <table className="w-full text-xs text-gray-700 table-fixed">
-                <thead className="bg-gray-100/60 text-cyan-600 uppercase text-[11px] tracking-wide">
-                  <tr>
-                    {["Age", "Department", "Satisfaction", "Income", "Years", "Overtime", "Attrition"].map((h) => (
-                      <th key={h} className="p-2 text-left">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {dataset.map((row, i) => (
-                    <tr
-                      key={i}
-                      className="border-b border-gray-100 hover:bg-cyan-50 transition-all duration-200"
-                    >
-                      <td className="p-2">{row.age}</td>
-                      <td>{row.dept}</td>
-                      <td>{row.sat}</td>
-                      <td>{row.inc}</td>
-                      <td>{row.yrs}</td>
-                      <td>{row.over}</td>
-                      <td className={row.attr === "Yes" ? "text-red-500" : "text-green-600"}>{row.attr}</td>
+            <div className="overflow-auto max-h-[500px]">
+              {processedDataset.length > 0 ? (
+                <table className="w-full text-xs text-gray-700 border-collapse">
+                  <thead className="bg-gray-100/60 text-cyan-600 uppercase text-[11px] tracking-wide sticky top-0 z-10">
+                    <tr>
+                      {columns.map((col) => (
+                        <th key={col} className="p-2 text-left whitespace-nowrap border-b-2 border-cyan-200">
+                          <div className="flex items-center gap-1.5">
+                            <span>{col}</span>
+                            {/* Sort button */}
+                            <button
+                              onClick={() => handleSort(col)}
+                              className={`p-0.5 rounded hover:bg-cyan-100 transition-colors ${
+                                sortConfig?.column === col ? 'bg-cyan-100' : ''
+                              }`}
+                              title="Sort"
+                            >
+                              <ArrowUpDown 
+                                className={`w-3 h-3 ${
+                                  sortConfig?.column === col 
+                                    ? sortConfig.direction === 'asc' 
+                                      ? 'text-cyan-700 rotate-180' 
+                                      : 'text-cyan-700'
+                                    : 'text-gray-400'
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {processedDataset.map((row, i) => (
+                      <tr
+                        key={i}
+                        className="border-b border-gray-100 hover:bg-cyan-50 transition-all duration-200"
+                      >
+                        {columns.map((col) => {
+                          const value = row[col];
+                          const isAttrition = col === 'Attrition';
+                          return (
+                            <td 
+                              key={col} 
+                              className={`p-2 whitespace-nowrap ${
+                                isAttrition 
+                                  ? value === 'Yes' 
+                                    ? 'text-red-500 font-semibold' 
+                                    : 'text-green-600 font-semibold'
+                                  : ''
+                              }`}
+                            >
+                              {value !== null && value !== undefined ? String(value) : '-'}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : dataset.length > 0 ? (
+                <div className="h-full flex items-center justify-center text-gray-400">
+                  No data to display
+                </div>
+              ) : (
+                <div className="h-full flex items-center justify-center text-gray-400">
+                  No data loaded
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -127,49 +328,71 @@ export default function DataPreprocessingPage() {
         <Card className="flex flex-col bg-white/70 border border-white/50 rounded-2xl backdrop-blur-2xl">
           <CardHeader className="pb-2">
             <h3 className="font-semibold text-base text-cyan-600">Attrition Distribution</h3>
+            {sortConfig && processedDataset.length > 0 && (
+              <p className="text-xs text-gray-500 mt-1">
+                Sorted by: {sortConfig.column} ({sortConfig.direction === 'asc' ? 'Ascending' : 'Descending'})
+              </p>
+            )}
           </CardHeader>
           <CardContent className="flex-1 flex justify-center items-center">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart style={{ filter: "drop-shadow(0px 0px 6px rgba(0,0,0,0.1))" }}>
-                <Pie
-                  data={attritionData}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={60}
-                  outerRadius={80}
-                  paddingAngle={6}
-                >
-                  {attritionData.map((_, i) => (
-                    <Cell key={i} fill={COLORS[i]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "rgba(255,255,255,0.8)",
-                    color: "#111",
-                    border: "1px solid rgba(0,0,0,0.1)",
-                    borderRadius: "8px",
-                    fontSize: "12px",
-                    backdropFilter: "blur(10px)",
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
+            {processedDataset.length > 0 ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart style={{ filter: "drop-shadow(0px 0px 6px rgba(0,0,0,0.1))" }}>
+                  <Pie
+                    data={processedAttritionData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={80}
+                    outerRadius={120}
+                    paddingAngle={6}
+                  >
+                    {processedAttritionData.map((_, i) => (
+                      <Cell key={i} fill={COLORS[i]} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "rgba(255,255,255,0.8)",
+                      color: "#111",
+                      border: "1px solid rgba(0,0,0,0.1)",
+                      borderRadius: "8px",
+                      fontSize: "12px",
+                      backdropFilter: "blur(10px)",
+                    }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : dataset.length > 0 ? (
+              <div className="text-gray-400 text-sm">No data to display</div>
+            ) : (
+              <div className="text-gray-400 text-sm">No data loaded</div>
+            )}
           </CardContent>
         </Card>
       </div>
 
-      {/* Train Button */}
-      <div className="flex justify-end">
-        <Button
-          className="px-5 py-2 rounded-xl font-medium text-white 
-          bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 
-          hover:from-blue-400 hover:via-cyan-300 hover:to-teal-300 
-          shadow-lg shadow-cyan-400/40 transition-all duration-300"
-        >
-          Proceed to Train Models →
-        </Button>
-      </div>
+      {/* Floating Train Button - Only show when data is loaded */}
+      <AnimatePresence>
+        {processedDataset.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="fixed bottom-8 right-8 z-50"
+          >
+            <Button
+              onClick={() => router.push('/ml/model-training')}
+              className="px-6 py-3 rounded-xl font-medium text-white 
+              bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 
+              hover:from-blue-400 hover:via-cyan-300 hover:to-teal-300 
+              shadow-xl shadow-cyan-400/50 hover:shadow-2xl hover:shadow-cyan-400/60
+              transition-all duration-300 hover:scale-105"
+            >
+              Proceed to Train Models →
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

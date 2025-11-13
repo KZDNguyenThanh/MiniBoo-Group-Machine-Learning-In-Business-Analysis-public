@@ -14,7 +14,6 @@ from app.services.employee_service import EmployeeService
 
 
 def clean_column_name(col: str) -> str:
-    """Convert CSV column names to snake_case"""
     # Handle special cases
     replacements = {
         'Age': 'age',
@@ -57,10 +56,9 @@ def clean_column_name(col: str) -> str:
 
 
 def import_csv_data():
-    """Import employee data from CSV file"""
     print("🚀 Starting employee data import...")
     
-    # Path to CSV file (go up two levels from backend/app/utils to reach project root)
+    # csv path
     csv_path = Path(__file__).parent.parent.parent.parent / "data" / "raw" / "employeeAttrition_raw.csv"
     
     if not csv_path.exists():
@@ -69,22 +67,22 @@ def import_csv_data():
     
     print(f"📂 Reading CSV from: {csv_path}")
     
-    # Read CSV
+    # read csv
     df = pd.read_csv(csv_path)
     print(f"📊 Found {len(df)} records in CSV")
     
-    # Rename columns to match model
+    # rename cols
     df.columns = [clean_column_name(col) for col in df.columns]
     
-    # Create database tables
+    # create tables
     print("🔨 Creating database tables...")
     Base.metadata.create_all(bind=engine)
     
-    # Create session
+    # create session
     db = SessionLocal()
     
     try:
-        # Check if data already exists
+        # chk existing data
         existing_count = db.query(Employee).count()
         if existing_count > 0:
             print(f"⚠️  Database already contains {existing_count} employees")
@@ -97,22 +95,22 @@ def import_csv_data():
                 print("❌ Import cancelled")
                 return
         
-        # Convert dataframe to list of dictionaries
+        # convert df to dict
         records = df.to_dict('records')
         
-        # Create Employee objects
+        # create emp objects
         print("💾 Inserting records into database...")
         employees = [Employee(**record) for record in records]
         
-        # Bulk insert
+        # bulk insert
         db.bulk_save_objects(employees)
         db.commit()
         
-        # Verify
+        # verify
         final_count = db.query(Employee).count()
         print(f"✅ Successfully imported {final_count} employees!")
         
-        # Show sample statistics
+        # show stats
         print("\n📈 Sample Statistics:")
         print(f"   - Total Employees: {final_count}")
         
