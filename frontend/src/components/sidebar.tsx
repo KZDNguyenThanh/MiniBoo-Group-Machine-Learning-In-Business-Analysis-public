@@ -17,7 +17,7 @@ export function Sidebar() {
 
   const handleNavigate = (path: string) => {
     router.push(path);
-    setOpen(false); // ẩn sidebar khi chuyển trang
+    setOpen(false); // hide on nav
   };
 
   return (

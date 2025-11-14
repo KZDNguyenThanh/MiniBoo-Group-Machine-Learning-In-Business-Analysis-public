@@ -17,7 +17,6 @@ import {
   Building2,
   UserCheck,
   Brain,
-  Menu,
   X,
   User,
   LogOut,
@@ -42,7 +41,7 @@ import {
 export default function StatsPage() {
   const router = useRouter();
   const { user, logout } = useContext(AuthContext);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"statistics" | "ml">("statistics");
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [dataModalOpen, setDataModalOpen] = useState(false);
@@ -55,7 +54,7 @@ export default function StatsPage() {
     router.push("/login");
   };
 
-  // Fetch employees data when modal opens
+  // fetch emps when modal opens
   useEffect(() => {
     const fetchEmployees = async () => {
       if (dataModalOpen) {
@@ -164,14 +163,8 @@ export default function StatsPage() {
       <div className="min-h-screen flex flex-col">
         {/* Top Header */}
         <header className="bg-[#0B2F5C]/30 backdrop-blur-md border-b border-white/10 px-6 py-4 flex items-center justify-between relative z-50">
-          {/* Left: Menu Toggle + Title */}
+          {/* Left: Title */}
           <div className="flex items-center gap-4">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-            >
-              <Menu className="w-6 h-6 text-white" />
-            </button>
             <div>
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 {activeTab === "statistics" ? (

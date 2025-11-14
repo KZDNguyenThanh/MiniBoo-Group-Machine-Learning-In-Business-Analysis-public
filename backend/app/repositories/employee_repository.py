@@ -12,21 +12,17 @@ class EmployeeRepository:
         self.db = db
 
     def get_all(self, skip: int = 0, limit: int = 1500) -> List[Employee]:
-        """Get all employees with pagination"""
         return self.db.query(Employee).offset(skip).limit(limit).all()
 
     def get_by_id(self, employee_id: int) -> Optional[Employee]:
-        """Get employee by ID"""
         return self.db.query(Employee).filter(Employee.id == employee_id).first()
 
     def get_by_employee_number(self, employee_number: int) -> Optional[Employee]:
-        """Get employee by employee number"""
         return self.db.query(Employee).filter(
             Employee.employee_number == employee_number
         ).first()
 
     def create(self, employee: EmployeeCreate) -> Employee:
-        """Create a new employee"""
         db_employee = Employee(**employee.dict())
         self.db.add(db_employee)
         self.db.commit()
@@ -34,18 +30,15 @@ class EmployeeRepository:
         return db_employee
 
     def create_bulk(self, employees: List[EmployeeCreate]) -> int:
-        """Create multiple employees in bulk"""
         db_employees = [Employee(**emp.dict()) for emp in employees]
         self.db.bulk_save_objects(db_employees)
         self.db.commit()
         return len(db_employees)
 
     def count(self) -> int:
-        """Count total employees"""
         return self.db.query(Employee).count()
 
     def filter_employees(self, filters: EmployeeFilter, skip: int = 0, limit: int = 100) -> List[Employee]:
-        """Filter employees based on criteria"""
         query = self.db.query(Employee)
 
         if filters.department:
@@ -68,7 +61,6 @@ class EmployeeRepository:
         return query.offset(skip).limit(limit).all()
 
     def get_attrition_stats(self) -> Dict[str, Any]:
-        """Get overall attrition statistics"""
         total = self.db.query(func.count(Employee.id)).scalar()
         attrition_count = self.db.query(func.count(Employee.id)).filter(
             Employee.attrition == "Yes"
@@ -84,7 +76,6 @@ class EmployeeRepository:
         }
 
     def get_stats_by_department(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by department"""
         results = self.db.query(
             Employee.department,
             func.count(Employee.id).label("total"),
@@ -107,7 +98,6 @@ class EmployeeRepository:
         ]
 
     def get_stats_by_gender(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by gender"""
         results = self.db.query(
             Employee.gender,
             func.count(Employee.id).label("total"),
@@ -126,7 +116,6 @@ class EmployeeRepository:
         ]
 
     def get_stats_by_age_group(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by age ranges"""
         age_groups = [
             ("18-25", 18, 25),
             ("26-35", 26, 35),
@@ -156,7 +145,6 @@ class EmployeeRepository:
         return stats
 
     def get_salary_stats(self) -> Dict[str, Any]:
-        """Get salary statistics"""
         result = self.db.query(
             func.min(Employee.monthly_income).label("min_income"),
             func.max(Employee.monthly_income).label("max_income"),
@@ -175,7 +163,6 @@ class EmployeeRepository:
         }
 
     def get_stats_by_job_role(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by job role"""
         results = self.db.query(
             Employee.job_role,
             func.count(Employee.id).label("total"),
@@ -194,7 +181,6 @@ class EmployeeRepository:
         ]
 
     def get_stats_by_education_field(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by education field"""
         results = self.db.query(
             Employee.education_field,
             func.count(Employee.id).label("total"),
@@ -211,7 +197,6 @@ class EmployeeRepository:
         ]
 
     def get_stats_by_tenure(self) -> List[Dict[str, Any]]:
-        """Get statistics grouped by years at company"""
         tenure_groups = [
             ("0-2 years", 0, 2),
             ("3-5 years", 3, 5),
@@ -242,7 +227,6 @@ class EmployeeRepository:
         return stats
 
     def get_stats_by_work_life_balance(self) -> List[Dict[str, Any]]:
-        """Get statistics by work-life balance rating"""
         results = self.db.query(
             Employee.work_life_balance,
             func.count(Employee.id).label("total"),
@@ -259,7 +243,6 @@ class EmployeeRepository:
         ]
 
     def get_unique_values(self, field: str) -> List[str]:
-        """Get unique values for a specific field"""
         column = getattr(Employee, field, None)
         if column is None:
             return []

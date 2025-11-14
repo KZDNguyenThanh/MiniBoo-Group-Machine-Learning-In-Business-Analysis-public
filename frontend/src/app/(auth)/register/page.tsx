@@ -9,7 +9,7 @@ import Link from "next/link";
 export default function RegisterPage() {
   const router = useRouter();
 
-  //Thêm username (bắt buộc)
+  // username required field
   const [form, setForm] = useState({
     username: "",
     fullname: "",
@@ -25,7 +25,7 @@ export default function RegisterPage() {
     setMsg("");
     
     try {
-      // Gửi đúng cấu trúc backend yêu cầu
+      // send req to backend
       await api.post("/auth/signup", form);
 
       setMsg("Đăng ký thành công! Chuyển hướng đến đăng nhập...");
@@ -98,13 +98,13 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Username */}
           <div>
-            <label className="block text-sm font-medium text-white/90 mb-2">Họ và tên</label>
+            <label className="block text-sm font-medium text-white/90 mb-2">Username</label>
             <div className="relative">
               <User className="absolute left-3 top-3.5 text-white/50" size={20} />
               <input
                 type="text"
                 required
-                placeholder="Nhập họ và tên"
+                placeholder="Nhập tên người dùng"
                 value={form.username}
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
                 className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
@@ -129,7 +129,19 @@ export default function RegisterPage() {
           </div>
 
           {/* Fullname - Hidden for now to match design */}
-          <input type="hidden" value={form.fullname} />
+          <div>
+            <label className="block text-sm font-medium text-white/90 mb-2">Fullname</label>
+            <div className="relative">
+              <User className="absolute left-3 top-3.5 text-white/50" size={20} />
+              <input
+                type="text"
+                placeholder="Nhập Họ và tên"
+                value={form.fullname}
+                onChange={(e) => setForm({ ...form, fullname: e.target.value })}
+                className="w-full pl-10 p-3 rounded-lg bg-white/10 text-white placeholder:text-white/40 border border-white/20 focus:outline-none focus:border-white/40 transition backdrop-blur-sm"
+              />
+            </div>
+          </div>
 
           {/* Password */}
           <div>

@@ -8,8 +8,20 @@ sqlalchemy>=1.4,<2
 alembic>=1.11,<2
 psycopg2-binary>=2.9,<3  # if using Postgres
 
+# Machine Learning dependencies
+numpy>=1.24,<2
+pandas>=2.0,<3
+scikit-learn==1.5.2
+imbalanced-learn==0.12.3
+xgboost>=1.7,<2
+catboost>=1.2,<2
+matplotlib>=3.7,<4
+joblib>=1.3,<2
+shap>=0.42,<1  # For model explainability
+
 # Optional: async HTTP client, background tasks, CORS
 httpx>=0.24,<1
 celery>=5.3,<6
 redis>=4.6,<5
 fastapi-users>=10.0,<11  # if using auth helper
+

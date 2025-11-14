@@ -8,14 +8,14 @@ api.interceptors.request.use((config) => {
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   if (token) {
-    config.headers = config.headers ?? {}; // đảm bảo headers tồn tại
+    config.headers = config.headers ?? {}; // ensure headers exist
     config.headers.Authorization = `Bearer ${token}`;
   }
 
   return config;
 });
 
-// Employee API
+// emp API
 export const employeeApi = {
   getAll: (skip = 0, limit = 100) => 
     api.get(`/api/employees/?skip=${skip}&limit=${limit}`),
