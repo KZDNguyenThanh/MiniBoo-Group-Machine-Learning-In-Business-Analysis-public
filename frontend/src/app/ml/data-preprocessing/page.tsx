@@ -38,6 +38,8 @@ export default function DataPreprocessingPage() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [sortConfig, setSortConfig] = useState<{ column: string; direction: 'asc' | 'desc' } | null>(null);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const rowsPerPage = 100;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -56,6 +58,7 @@ export default function DataPreprocessingPage() {
       }
       return { column, direction: 'asc' };
     });
+    setCurrentPage(1); // reset to page 1 when sorting
   };
 
   // apply sorting
@@ -88,6 +91,14 @@ export default function DataPreprocessingPage() {
 
     return result;
   }, [dataset, sortConfig]);
+
+  // pagination
+  const totalPages = Math.ceil(processedDataset.length / rowsPerPage);
+  const paginatedDataset = useMemo(() => {
+    const startIdx = (currentPage - 1) * rowsPerPage;
+    const endIdx = startIdx + rowsPerPage;
+    return processedDataset.slice(startIdx, endIdx);
+  }, [processedDataset, currentPage]);
 
   // calc attrition stats
   const processedAttritionData = useMemo(() => {
@@ -151,6 +162,7 @@ export default function DataPreprocessingPage() {
     // clear ctx
     setFile(null);
     setSortConfig(null);
+    setCurrentPage(1);
     clearMLData();
     
     // reset input
@@ -284,7 +296,7 @@ export default function DataPreprocessingPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {processedDataset.map((row, i) => (
+                    {paginatedDataset.map((row, i) => (
                       <tr
                         key={i}
                         className="border-b border-gray-100 hover:bg-cyan-50 transition-all duration-200"
@@ -321,6 +333,125 @@ export default function DataPreprocessingPage() {
                 </div>
               )}
             </div>
+            
+            {/* Pagination */}
+            {processedDataset.length > rowsPerPage && (
+              <div className="flex items-center justify-center gap-2 mt-4 pb-2">
+                {/* First page */}
+                <button
+                  onClick={() => setCurrentPage(1)}
+                  disabled={currentPage === 1}
+                  className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    enabled:hover:bg-cyan-50 enabled:border-cyan-300
+                    border-gray-200 text-gray-600"
+                >
+                  First
+                </button>
+                
+                {/* Previous */}
+                <button
+                  onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                  disabled={currentPage === 1}
+                  className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    enabled:hover:bg-cyan-50 enabled:border-cyan-300
+                    border-gray-200 text-gray-600"
+                >
+                  ←
+                </button>
+                
+                {/* Page numbers */}
+                {(() => {
+                  const pages = [];
+                  const maxVisible = 5;
+                  let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+                  let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+                  
+                  if (endPage - startPage + 1 < maxVisible) {
+                    startPage = Math.max(1, endPage - maxVisible + 1);
+                  }
+                  
+                  if (startPage > 1) {
+                    pages.push(
+                      <button
+                        key={1}
+                        onClick={() => setCurrentPage(1)}
+                        className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                          hover:bg-cyan-50 border-gray-200 text-gray-600"
+                      >
+                        1
+                      </button>
+                    );
+                    if (startPage > 2) {
+                      pages.push(<span key="dots1" className="text-gray-400">...</span>);
+                    }
+                  }
+                  
+                  for (let i = startPage; i <= endPage; i++) {
+                    pages.push(
+                      <button
+                        key={i}
+                        onClick={() => setCurrentPage(i)}
+                        className={`px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                          ${currentPage === i 
+                            ? 'bg-cyan-500 text-white border-cyan-500 font-semibold' 
+                            : 'hover:bg-cyan-50 border-gray-200 text-gray-600'
+                          }`}
+                      >
+                        {i}
+                      </button>
+                    );
+                  }
+                  
+                  if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                      pages.push(<span key="dots2" className="text-gray-400">...</span>);
+                    }
+                    pages.push(
+                      <button
+                        key={totalPages}
+                        onClick={() => setCurrentPage(totalPages)}
+                        className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                          hover:bg-cyan-50 border-gray-200 text-gray-600"
+                      >
+                        {totalPages}
+                      </button>
+                    );
+                  }
+                  
+                  return pages;
+                })()}
+                
+                {/* Next */}
+                <button
+                  onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                  disabled={currentPage === totalPages}
+                  className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    enabled:hover:bg-cyan-50 enabled:border-cyan-300
+                    border-gray-200 text-gray-600"
+                >
+                  →
+                </button>
+                
+                {/* Last page */}
+                <button
+                  onClick={() => setCurrentPage(totalPages)}
+                  disabled={currentPage === totalPages}
+                  className="px-3 py-1.5 text-xs rounded-lg border transition-all duration-200
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    enabled:hover:bg-cyan-50 enabled:border-cyan-300
+                    border-gray-200 text-gray-600"
+                >
+                  Last
+                </button>
+                
+                <span className="text-xs text-gray-500 ml-2">
+                  Page {currentPage} of {totalPages}
+                </span>
+              </div>
+            )}
           </CardContent>
         </Card>
 
