@@ -82,7 +82,12 @@ export default function ReportPage() {
 
   const handleTuneModel = async () => {
     setTuning(true);
-    setTuningProgress("Loading dataset...");
+    setTuningProgress("Threshold Tuning...");
+    
+    // Change text after 5 seconds
+    const textChangeTimeout = setTimeout(() => {
+      setTuningProgress("Creating Compact Model for Prediction...");
+    }, 5000);
     
     try {
       // make sure dataset loaded in backend
@@ -93,8 +98,6 @@ export default function ReportPage() {
       } catch (reloadErr) {
         console.warn("Could not reload dataset, trying to proceed anyway:", reloadErr);
       }
-      
-      setTuningProgress("Training CatBoost model with weighted approach...");
       
       const response = await fetch("http://localhost:8000/api/ml/tune-model", {
         method: "POST",
@@ -113,12 +116,8 @@ export default function ReportPage() {
         
         throw new Error(errorData.detail || "Tuning failed");
       }
-
-      setTuningProgress("Optimizing threshold...");
       
       const data = await response.json();
-      
-      setTuningProgress("Saving compact model...");
       
       // save tuned mdl
       localStorage.setItem("tuned_model", JSON.stringify(data.tuned_result));
@@ -130,12 +129,14 @@ export default function ReportPage() {
       setTimeout(() => {
         setTuning(false);
         setTuningProgress("");
+        clearTimeout(textChangeTimeout);
       }, 1500);
       
     } catch (err: any) {
       console.error("Tuning error:", err);
       alert(err.message || "An error occurred during tuning");
       setTuningProgress("");
+      clearTimeout(textChangeTimeout);
     } finally {
       // wait until timeout done
     }
@@ -227,7 +228,7 @@ export default function ReportPage() {
                       Tuning...
                     </>
                   ) : (
-                    "Tune Recommend Model"
+                    "Threshold Tuning"
                   )}
                 </Button>
               )}
@@ -469,7 +470,7 @@ export default function ReportPage() {
                   <div className="absolute inset-0 rounded-full border-4 border-orange-200"></div>
                 </div>
                 
-                <h3 className="text-xl font-semibold text-gray-800">Tuning Model...</h3>
+                <h3 className="text-xl font-semibold text-gray-800">Tuning model...</h3>
                 
                 <p className="text-center text-gray-600">
                   {tuningProgress || "Initializing..."}
@@ -483,10 +484,6 @@ export default function ReportPage() {
                     transition={{ duration: 10, ease: "linear" }}
                   />
                 </div>
-                
-                <p className="text-xs text-gray-500 text-center">
-                  This may take 10-30 seconds depending on dataset size
-                </p>
               </div>
             </motion.div>
           </motion.div>
