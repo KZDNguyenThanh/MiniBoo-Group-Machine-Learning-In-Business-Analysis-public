@@ -94,7 +94,7 @@ export default function ReportPage() {
         console.warn("Could not reload dataset, trying to proceed anyway:", reloadErr);
       }
       
-      setTuningProgress("Training CatBoost model with weighted approach...");
+      setTuningProgress("Finding best threadshold ....");
       
       const response = await fetch("http://localhost:8000/api/ml/tune-model", {
         method: "POST",
