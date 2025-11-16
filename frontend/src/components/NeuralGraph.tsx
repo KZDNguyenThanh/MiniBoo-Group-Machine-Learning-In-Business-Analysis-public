@@ -19,7 +19,7 @@ const links = [
 export default function NeuralGraph() {
   return (
     <div className="relative w-[340px] h-[240px] bg-white/10 border border-white/20 rounded-2xl hidden md:block backdrop-blur-md shadow-lg overflow-hidden">
-      {/* ✨ Halo energy field */}
+      {/* Halo energy field */}
       <motion.div
         className="absolute -inset-10 rounded-full bg-gradient-to-r from-[#4CC9F0]/30 via-[#B388EB]/25 to-[#72EFDD]/30 blur-[80px] -z-10"
         animate={{ rotate: [0, 360] }}
