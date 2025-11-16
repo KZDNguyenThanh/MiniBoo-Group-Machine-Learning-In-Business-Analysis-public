@@ -59,7 +59,7 @@ def import_csv_data():
     print("🚀 Starting employee data import...")
     
     # csv path
-    csv_path = Path(__file__).parent.parent.parent.parent / "data" / "raw" / "employeeAttrition_raw.csv"
+    csv_path = Path(__file__).parent.parent.parent.parent / "data" / "raw" / "WA_Fn-UseC_-HR-Employee-Attrition.csv"
     
     if not csv_path.exists():
         print(f"❌ CSV file not found at: {csv_path}")
