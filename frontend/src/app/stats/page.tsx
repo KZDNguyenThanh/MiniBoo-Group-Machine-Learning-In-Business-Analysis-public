@@ -1421,7 +1421,7 @@ function StatisticsContent({
         {/* Right: Chart - expanded to full width */}
         <div className="lg:col-span-9 bg-[#1E3A5F]/50 backdrop-blur-md border border-white/10 rounded-xl p-4 min-h-[700px]">
           <h3 className="text-white font-semibold mb-4">{getChartTitle()}</h3>
-          <div className="h-[650px] bg-white/5 rounded-lg border border-white/10 p-4">
+          <div className={`${selectedChart === 'correlation-matrix' ? 'h-[1000px]' : 'h-[650px]'} bg-white/5 rounded-lg border border-white/10 p-4`}>
             {renderChart()}
           </div>
         </div>
