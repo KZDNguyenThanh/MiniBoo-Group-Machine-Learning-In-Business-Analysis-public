@@ -790,7 +790,7 @@ function StatisticsContent({
     { id: "worklife-environment" as ChartType, icon: Heart, label: "Tỉ lệ Nghỉ việc theo Cân bằng Cuộc sống & Môi trường" },
     { id: "promotion-lag-risk" as ChartType, icon: TrendingUp, label: "Rủi ro Nghỉ việc theo Cấp bậc và Độ trễ Thăng chức" },
     { id: "age-satisfaction-risk" as ChartType, icon: Target, label: "Rủi ro Nghỉ việc theo Nhóm tuổi và Hài lòng công việc" },
-    { id: "income-job-level" as ChartType, icon: DollarSign, label: "Phân phối Thu nhập theo Nghỉ việc & Cấp bậc" },
+    { id: "income-job-level" as ChartType, icon: DollarSign, label: "Phân phối Nghỉ việc theo Thu nhập & Cấp bậc" },
     { id: "job-role-marital-heatmap" as ChartType, icon: Briefcase, label: "Tỉ lệ Nghỉ việc theo Vai trò & Tình trạng Hôn nhân" },
     { id: "age-distance-heatmap" as ChartType, icon: MapPin, label: "Tỉ lệ Nghỉ việc theo Tuổi và Khoảng cách Đi làm" },
   ];
