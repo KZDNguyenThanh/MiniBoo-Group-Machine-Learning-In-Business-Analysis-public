@@ -66,21 +66,12 @@ export default function MLHeader() {
           {/* === Title === */}
           <div className="flex items-center gap-2">
             <Activity size={20} className="text-white" />
-            <h1 className="text-xl font-bold text-white">Thống kê nhân sự</h1>
+            <h1 className="text-xl font-bold text-white">Huấn luyện mô hình và dự báo</h1>
           </div>
         </div>
 
         {/* === RIGHT SIDE === */}
         <div className="flex items-center gap-3">
-          <Button
-            onClick={() => setDataModalOpen(true)}
-            variant="ghost"
-            className="bg-white/10 hover:bg-white/15 text-white flex items-center gap-2 h-9 px-4 rounded-lg border border-white/20"
-          >
-            <Table size={16} />
-            <span className="font-medium">Chi tiết dữ liệu</span>
-          </Button>
-
           <div className="relative" ref={userMenuRef}>
             <Button
               onClick={() => setUserMenuOpen(!userMenuOpen)}

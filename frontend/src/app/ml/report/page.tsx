@@ -94,7 +94,7 @@ export default function ReportPage() {
         console.warn("Could not reload dataset, trying to proceed anyway:", reloadErr);
       }
       
-      setTuningProgress("Training CatBoost model with weighted approach...");
+      setTuningProgress("Finding best threadshold ....");
       
       const response = await fetch("http://localhost:8000/api/ml/tune-model", {
         method: "POST",
@@ -425,63 +425,28 @@ export default function ReportPage() {
         </Card>
       </div>
 
-      {/* Insights */}
-      <Card className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl border">
-        <CardHeader>
-          <h3 className="text-lg font-semibold text-gray-800">Key Insights & Recommendations</h3>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="font-semibold text-blue-700">
-              1. Best Overall Model
-            </p>
-            <p className="text-sm text-gray-700 mt-1">
-              <b>{results.best_f1.model}</b> with <b>{results.best_f1.path}</b> strategy achieved the best F1 score of {results.best_f1.score.toFixed(3)}, 
-              indicating optimal balance between precision and recall for attrition prediction.
-            </p>
-          </div>
-          
-          <div className="p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="font-semibold text-green-700">
-              2. Highest Accuracy
-            </p>
-            <p className="text-sm text-gray-700 mt-1">
-              <b>{results.best_accuracy.model}</b> ({results.best_accuracy.path}) achieved {(results.best_accuracy.score * 100).toFixed(1)}% accuracy, 
-              making it excellent for overall prediction correctness.
-            </p>
-          </div>
-          
-          <div className="p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="font-semibold text-purple-700">
-              3. Best Discrimination (AUC)
-            </p>
-            <p className="text-sm text-gray-700 mt-1">
-              <b>{results.best_auc.model}</b> has the highest AUC of {results.best_auc.score.toFixed(3)}, 
-              demonstrating superior ability to distinguish between employees who will leave vs stay.
-            </p>
-          </div>
-          
-          <div className="p-3 bg-white rounded-xl border border-gray-100 shadow-sm">
-            <p className="font-semibold text-orange-700">
-              4. Best at Catching Attrition (Recall)
-            </p>
-            <p className="text-sm text-gray-700 mt-1">
-              <b>{results.best_recall.model}</b> ({results.best_recall.path}) achieved {(results.best_recall.score * 100).toFixed(1)}% recall, 
-              best at identifying employees at risk of leaving - minimizing false negatives.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Back Button */}
-      <div className="flex justify-start mt-4">
-        <Button
-          onClick={() => router.push('/ml/model-training')}
-          className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl"
-        >
-          ← Back to Model Training
-        </Button>
-      </div>
+      {/* Proceed to Prediction Button */}
+      <AnimatePresence>
+        {results && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="fixed bottom-8 right-8 z-50"
+          >
+            <Button
+              onClick={() => router.push('/ml/prediction')}
+              className="px-6 py-3 rounded-xl font-medium text-white 
+              bg-gradient-to-r from-blue-500 via-cyan-400 to-teal-400 
+              hover:from-blue-400 hover:via-cyan-300 hover:to-teal-300 
+              shadow-xl shadow-cyan-400/50 hover:shadow-2xl hover:shadow-cyan-400/60
+              transition-all duration-300 hover:scale-105"
+            >
+              Proceed to Prediction →
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Tuning Modal */}
       <AnimatePresence>

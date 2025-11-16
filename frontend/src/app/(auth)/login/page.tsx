@@ -73,7 +73,7 @@ export default function LoginPage() {
         <h2 className="text-3xl font-bold text-center mb-2 text-white">
           Retain 360
         </h2>
-        <p className="text-center text-white/70 text-sm mb-6">Nền tảng quản lý khách hàng thông minh</p>
+        <p className="text-center text-white/70 text-sm mb-6">Nền tảng quản lý thông tin nhân sự thông minh</p>
 
         {/* Tab buttons */}
         <div className="flex gap-1 mb-6 bg-white/5 rounded-xl p-1.5 backdrop-blur-sm">
