@@ -56,26 +56,26 @@ def clean_column_name(col: str) -> str:
 
 
 def import_csv_data():
-    print("🚀 Starting employee data import...")
+    print("Starting employee data import...")
     
     # csv path
     csv_path = Path(__file__).parent.parent.parent.parent / "data" / "raw" / "WA_Fn-UseC_-HR-Employee-Attrition.csv"
     
     if not csv_path.exists():
-        print(f"❌ CSV file not found at: {csv_path}")
+        print(f"ERROR: CSV file not found at: {csv_path}")
         return
     
-    print(f"📂 Reading CSV from: {csv_path}")
+    print(f"Reading CSV from: {csv_path}")
     
     # read csv
     df = pd.read_csv(csv_path)
-    print(f"📊 Found {len(df)} records in CSV")
+    print(f"Found {len(df)} records in CSV")
     
     # rename cols
     df.columns = [clean_column_name(col) for col in df.columns]
     
     # create tables
-    print("🔨 Creating database tables...")
+    print("Creating database tables...")
     Base.metadata.create_all(bind=engine)
     
     # create session
@@ -85,21 +85,21 @@ def import_csv_data():
         # chk existing data
         existing_count = db.query(Employee).count()
         if existing_count > 0:
-            print(f"⚠️  Database already contains {existing_count} employees")
+            print(f"WARNING: Database already contains {existing_count} employees")
             response = input("Do you want to clear existing data and reimport? (yes/no): ")
             if response.lower() == 'yes':
-                print("🗑️  Clearing existing data...")
+                print("Clearing existing data...")
                 db.query(Employee).delete()
                 db.commit()
             else:
-                print("❌ Import cancelled")
+                print("Import cancelled")
                 return
         
         # convert df to dict
         records = df.to_dict('records')
         
         # create emp objects
-        print("💾 Inserting records into database...")
+        print("Inserting records into database...")
         employees = [Employee(**record) for record in records]
         
         # bulk insert
@@ -108,10 +108,10 @@ def import_csv_data():
         
         # verify
         final_count = db.query(Employee).count()
-        print(f"✅ Successfully imported {final_count} employees!")
+        print(f"Successfully imported {final_count} employees!")
         
         # show stats
-        print("\n📈 Sample Statistics:")
+        print("\nSample Statistics:")
         print(f"   - Total Employees: {final_count}")
         
         attrition_count = db.query(Employee).filter(Employee.attrition == "Yes").count()
@@ -120,10 +120,10 @@ def import_csv_data():
         departments = db.query(Employee.department).distinct().count()
         print(f"   - Departments: {departments}")
         
-        print("\n🎉 Import completed successfully!")
+        print("\nImport completed successfully!")
         
     except Exception as e:
-        print(f"❌ Error during import: {e}")
+        print(f"ERROR: Error during import: {e}")
         db.rollback()
         raise
     finally:

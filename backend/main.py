@@ -22,4 +22,4 @@ app.include_router(ml_router.router, prefix="/api")
 
 @app.get("/")
 def root():
-    return {"message": "Backend connected successfully 🚀"}
+    return {"message": "Backend connected successfully"}

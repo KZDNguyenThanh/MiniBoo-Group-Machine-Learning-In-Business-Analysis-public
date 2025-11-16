@@ -192,21 +192,21 @@ async def train_models(request: TrainModelRequest = Body(...)) -> TrainModelResp
             )
         
         # init trainer
-        print(f"🚀 Initializing ModelTrainer with dataset shape: {_uploaded_dataset.shape}")
+        print(f"Initializing ModelTrainer with dataset shape: {_uploaded_dataset.shape}")
         trainer = ModelTrainer(_uploaded_dataset)
         
         # train baseline
-        print(f"📊 Training baseline models: {request.selected_models}")
+        print(f"Training baseline models: {request.selected_models}")
         trainer.train_baseline(request.selected_models)
         
         # train path A if needed
         if "A" in request.selected_paths:
-            print(f"⚖️ Training Path A (Weighted) for models: {request.selected_models}")
+            print(f"Training Path A (Weighted) for models: {request.selected_models}")
             trainer.train_path_a(request.selected_models)
         
         # train path B if needed
         if "B" in request.selected_paths:
-            print(f"🔄 Training Path B (SMOTENC) for models: {request.selected_models}")
+            print(f"Training Path B (SMOTENC) for models: {request.selected_models}")
             trainer.train_path_b(request.selected_models)
         
         # get results summary
@@ -225,7 +225,7 @@ async def train_models(request: TrainModelRequest = Body(...)) -> TrainModelResp
     except HTTPException:
         raise
     except Exception as e:
-        print(f"❌ Error during training: {str(e)}")
+        print(f"ERROR: Error during training: {str(e)}")
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error during training: {str(e)}")

@@ -87,7 +87,7 @@ class ModelTrainer:
         baseline_results = []
         
         for name in selected_models:
-            print(f"🔹 Training Baseline {name}...")
+            print(f"Training Baseline {name}...")
             
             model = self._get_model(name)
             
@@ -114,7 +114,7 @@ class ModelTrainer:
         path_a_results = []
         
         for name in selected_models:
-            print(f"🔸 Path A (Weighted) → {name}")
+            print(f"Path A (Weighted) - {name}")
             
             model = self._get_model(name)
             
@@ -156,12 +156,12 @@ class ModelTrainer:
         cat_idx = [self.X_train.columns.get_loc(c) for c in self.cat_cols]
         smote = SMOTENC(categorical_features=cat_idx, random_state=self.RANDOM_STATE)
         X_res, y_res = smote.fit_resample(self.X_train, self.y_train)
-        print(f"✅ After SMOTENC: {Counter(y_res)}")
+        print(f"After SMOTENC: {Counter(y_res)}")
         
         path_b_results = []
         
         for name in selected_models:
-            print(f"🔹 Path B (SMOTENC) → {name}")
+            print(f"Path B (SMOTENC) - {name}")
             
             model = self._get_model(name)
             
