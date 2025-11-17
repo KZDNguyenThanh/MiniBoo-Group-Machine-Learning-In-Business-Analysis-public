@@ -13,9 +13,15 @@ class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
+class UserInfo(BaseModel):
+    email: str
+    fullname: str
+    username: str
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str
+    user: UserInfo
 
 class UserResponse(UserBase):
     id: int

@@ -26,3 +26,11 @@ node_modules/
 .idea/
 Thumbs.db
 desktop.ini
+backend/debug_connection.py
+frontend/package.json
+backend/test_employee_query.py
+docs/BACKEND_DOCUMENTATION.md
+catboost_info/
+tunedModels/
+models/tunedModel/compact_catboost_model.pkl
+models/tunedModel/model_info.txt
