@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadLinksPreset } from "@tsparticles/preset-links";
 import { useEffect, useState } from "react";
-import { Cpu, Github, Linkedin, Mail, Target, Rocket, Users, Settings, Compass } from "lucide-react";
+import { Cpu, Github, Linkedin, Mail, Target, Rocket, Users, Settings, Compass, ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 const revealUp = {
   hidden: { opacity: 0, y: 24 },
@@ -48,6 +49,18 @@ export default function AboutPage() {
         }}
         className="absolute inset-0 -z-10"
       />
+
+      {/* Back to Home Button */}
+      <Link href="/">
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="absolute top-6 left-6 z-20 flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full backdrop-blur-md hover:bg-white/15 transition-all text-white"
+        >
+          <ArrowLeft size={18} />
+          <span className="text-sm font-medium">Trang chủ</span>
+        </motion.button>
+      </Link>
 
       {/* HERO */}
       <motion.section
@@ -257,8 +270,8 @@ const teamMembers = [
   {
     name: "Phạm Trần Thanh Tài",
     role: "Leader | Frontend Dev",
-    desc: "Thiết kế giao diện, xây dựng UI/UX và kết nối hệ thống Frontend – Backend.",
-    avatar: "/img/members/tai.png",
+    desc: "Thiết kế giao diện, xây dựng UI/UX và kết nối hệ thống Frontend / Backend.",
+    avatar: "/img/members/tai.jpg",
     github: "https://github.com/thanh-tai-435",
     linkedin: "#",
     email: "taiptt23416@st.uel.edu.vn", 
@@ -273,28 +286,28 @@ const teamMembers = [
     email: "thanhnt23416@st.uel.edu.vn",
   },
   {
-    name: "Trần Thị B",
+    name: "Lê Bảo Quốc",
     role: "Data Scientist",
-    desc: "Huấn luyện mô hình CatBoost, tối ưu recall và đánh giá bằng SHAP values.",
-    avatar: "/img/members/b.png",
+    desc: "Thực hiện phân tích dữ liệu thăm dò, tiền xử lý dữ liệu và viết báo cáo mô hình.",
+    avatar: "/img/members/quocle.jpg",
     github: "#",
     linkedin: "#",
     email: "memberB@example.com",
   },
   {
-    name: "Lê Văn C",
-    role: "Tester",
-    desc: "Thực hiện kiểm thử hiệu năng bằng Apache JMeter và viết báo cáo phân tích.",
-    avatar: "/img/members/c.png",
+    name: "Nguyễn Thị Hải Linh",
+    role: "Documentation & Report",
+    desc: "Biên soạn báo cáo, lên ý tưởng và trình bày slide thuyết trình nhóm",
+    avatar: "/img/members/linh.jpg",
     github: "#",
     linkedin: "#",
     email: "memberC@example.com",
   },
   {
-    name: "Đỗ Thị D",
+    name: "Hà Thị Kiều Trang",
     role: "Documentation & Report",
-    desc: "Biên soạn báo cáo, thiết kế poster và trình bày slide thuyết trình nhóm.",
-    avatar: "/img/members/d.png",
+    desc: "Biên soạn báo cáo và trình bày slide thuyết trình nhóm.",
+    avatar: "/img/members/trang.jpg",
     github: "#",
     linkedin: "#",
     email: "memberD@example.com",
@@ -313,7 +326,7 @@ const techStack = [
 ];
 
 const timeline = [
-  { date: "10/2025", event: "Hoàn thiện Frontend và giao diện Landing Page." },
-  { date: "11/2025", event: "Tích hợp mô hình ML và triển khai Dashboard HR." },
-  { date: "12/2025", event: "Báo cáo đồ án & trình bày kết quả trước hội đồng." },
+  { date: "9/2025", event: "Hoàn thiện Frontend và giao diện Landing Page." },
+  { date: "10/2025", event: "Tích hợp mô hình ML và triển khai Dashboard HR." },
+  { date: "11/2025", event: "Báo cáo đồ án & trình bày kết quả trước hội đồng." },
 ];
